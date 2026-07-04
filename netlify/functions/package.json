@@ -1,0 +1,7 @@
+{
+  "name": "aip-tool-functions",
+  "private": true,
+  "dependencies": {
+    "heic-convert": "^2.1.0"
+  }
+}

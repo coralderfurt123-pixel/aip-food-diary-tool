@@ -1,0 +1,13 @@
+[build]
+  functions = "netlify/functions"
+  publish = "."
+
+[functions]
+  # zisi (not esbuild) copies whole dependency directories rather than statically
+  # tracing require() calls — important here because heic-convert's underlying
+  # libheif-js loads a .wasm binary via a dynamic file path at runtime, which
+  # esbuild's static tracer doesn't detect and silently drops from the bundle.
+  node_bundler = "zisi"
+
+[functions.convert-heic]
+  included_files = ["netlify/functions/node_modules/libheif-js/**"]
